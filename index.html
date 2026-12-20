@@ -347,6 +347,17 @@ section{padding:84px 0 12px}
 .case-note{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
   font-size:13.5px;color:var(--faint);display:flex;gap:9px;align-items:flex-start;max-width:60em}
 .case-note svg{flex:none;margin-top:3px;color:var(--accent)}
+.case-overview{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:42px;align-items:start}
+@media(max-width:880px){.case-overview{grid-template-columns:1fr;gap:34px}}
+.case-overview h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 14px}
+.case-overview p{color:var(--muted);font-size:15.5px;line-height:1.7}
+.results-achieved{list-style:none;margin:0;padding:0}
+.results-achieved li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted);
+  font-size:15px;line-height:1.6}
+.results-achieved li:first-child{padding-top:0}
+.results-achieved li:last-child{border-bottom:none;padding-bottom:0}
+.results-achieved b{color:var(--ink);font-weight:700}
 
 /* Proof screenshots — real dashboard captures with their performance
    highlights; tap any screenshot to view it full size in the lightbox */
@@ -1179,6 +1190,24 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
           <div class="grow-row"><span class="g-lbl">Before</span><div class="grow-track"><div class="grow-fill before" style="--w:.2;--gd:.1s"></div></div><span class="g-val">140</span></div>
           <div class="grow-row"><span class="g-lbl">After</span><div class="grow-track"><div class="grow-fill" style="--w:1;--gd:.3s"></div></div><span class="g-val">700</span></div>
         </div>
+        <section class="case-overview" aria-label="Project overview and the results achieved">
+          <div>
+            <h3>Project Overview</h3>
+            <p>A 12-month Local SEO engagement for a dental clinic in Calgary, Canada, focused on improving visibility across Google Maps and organic search, increasing traffic, and generating more patient enquiries and appointment bookings.</p>
+          </div>
+          <div>
+            <h3>The Results Achieved</h3>
+            <ul class="results-achieved">
+              <li><b>Organic Traffic:</b> Increased from 140 to 700 monthly visitors (+400% growth).</li>
+              <li><b>Page-One Keyword Rankings:</b> Improved from fewer than 10 to 42 keywords.</li>
+              <li><b>Patient Bookings:</b> Increased by 1.8x through organic search.</li>
+              <li><b>Domain Authority:</b> Improved from 10 to 27.</li>
+              <li><b>High-Quality Local Backlinks:</b> Acquired 46 backlinks.</li>
+              <li><b>Bounce Rate:</b> Reduced from 72% to 54%.</li>
+              <li><b>Google Reviews:</b> Increased from 19 to 175, with an average rating of 4.8/5.</li>
+            </ul>
+          </div>
+        </section>
         <div class="case-body">
           <div>
             <h4>The Problem</h4>
