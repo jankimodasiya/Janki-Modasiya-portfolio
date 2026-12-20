@@ -300,12 +300,10 @@ section{padding:84px 0 12px}
 @media(max-width:560px){.skill-list{grid-template-columns:1fr}}
 .skill-list li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:500;font-size:15.5px}
 .tools-block{margin-top:44px}
-.tools-line{padding:18px 0 0;font-size:16px;line-height:2;color:var(--muted)}
-.tools-line b{color:var(--ink);font-weight:600}
-.tools-line span::after{content:" · ";color:var(--faint)}
-.tools-line span:last-child::after{content:""}
-.tools-note{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:16px;line-height:2;font-weight:600;color:var(--ink)}
-.tools-note .ai-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.tools-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tools-list li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  font-size:14.5px;font-weight:500;line-height:1.45;color:var(--muted);white-space:nowrap}
+.tools-note{margin-top:14px;font-size:14.5px;line-height:1.65;font-weight:400;color:var(--muted);max-width:34em}
 
 /* Case studies: image cards open a full case-study page (below) */
 .case-meta{display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:18px}
@@ -923,8 +921,21 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
       </div>
       <div class="tools-block reveal">
           <div class="list-head">Tools I work with daily</div>
-          <p class="tools-line"><span><b>Google Search Console</b></span><span><b>Google Analytics 4</b></span><span><b>Google Tag Manager</b></span><span><b>Google Merchant Center</b></span><span><b>SEMrush</b></span><span><b>Ahrefs</b></span><span><b>Screaming Frog</b></span><span><b>Looker Studio</b></span><span><b>Agency Analytics</b></span><span><b>BrightLocal</b></span><span><b>Claude</b></span><span><b>ChatGPT</b></span></p>
-          <p class="tools-note"><span class="ai-dot" aria-hidden="true"></span>Claude &amp; ChatGPT — AI tools used in daily research and editing workflows</p>
+          <ul class="tools-list">
+            <li>Google Search Console</li>
+            <li>Google Analytics 4</li>
+            <li>Google Tag Manager</li>
+            <li>Google Merchant Center</li>
+            <li>SEMrush</li>
+            <li>Ahrefs</li>
+            <li>Screaming Frog</li>
+            <li>Looker Studio</li>
+            <li>Agency Analytics</li>
+            <li>BrightLocal</li>
+            <li>Claude</li>
+            <li>ChatGPT</li>
+          </ul>
+          <p class="tools-note">Claude &amp; ChatGPT — AI tools used in daily research and editing workflows</p>
       </div>
     </div>
   </div>
