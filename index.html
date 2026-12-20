@@ -130,7 +130,8 @@ a.serp-result:hover{transform:translateZ(26px)}
 .serp-bar{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line-strong);border-radius:999px;
   padding:11px 18px;font-size:15px;font-weight:500}
 .serp-bar svg{flex:none;color:var(--faint)}
-.serp-bar .caret{width:2px;height:17px;background:var(--accent);animation:blink 1.15s steps(1) infinite}
+.serp-bar>span:first-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.serp-bar .caret{width:2px;height:17px;flex:none;background:var(--accent);animation:blink 1.15s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .serp-result{display:block;text-decoration:none;padding:18px 10px 16px;margin:0 -10px;
   border-bottom:1px solid var(--line);border-radius:10px}
@@ -487,7 +488,7 @@ button.btn{font-family:inherit;border:none;cursor:pointer}
   mask-image:radial-gradient(440px 270px at 94% 0%,#000 0%,transparent 70%)}
 .ai-top{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 64px;position:relative;align-items:start}
 @media(max-width:880px){.ai-top{grid-template-columns:1fr;gap:16px}}
-.ai-panel h3{font-size:clamp(28px,3.8vw,42px);max-width:14em}
+.ai-panel h3{font-size:clamp(26px,3.4vw,38px);max-width:15em;line-height:1.18}
 .ai-panel h3 em{font-style:italic;color:var(--sand)}
 .ai-engines{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0}
 .ai-engines li{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
@@ -767,7 +768,7 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
       <div class="serp" id="serpCard">
         <div class="serp-bar">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>best chairs &amp; stools online</span><span class="caret"></span>
+          <span>Organic Growth specialist near me</span><span class="caret"></span>
         </div>
         <a class="serp-result" href="#case-furniture" data-case-page="case-furniture" aria-label="Read the client store case study">
           <div class="serp-site"><b>Client Store</b> · Furniture &amp; Home Decor <span class="pos">#1–3</span></div>
@@ -817,7 +818,7 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
         <div class="about-proof">
           <div><b>4 years</b><span>of organic growth experience</span></div>
           <div><b>USA + Canada</b><span>client markets served</span></div>
-          <div><b>20+</b><span>case studies, backed by screenshots</span></div>
+          <div><b>30+</b><span>case studies, backed by screenshots</span></div>
         </div>
       </div>
       <div class="reveal">
@@ -935,7 +936,7 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
     <div class="ai-panel reveal">
       <div class="ai-top">
         <div>
-          <h3>Visible across the engines that <em>answer back</em></h3>
+          <h3>AI Search Optimization — Visible across the engines that <em>answer back</em></h3>
           <ul class="ai-engines" aria-label="Answer engines">
             <li>ChatGPT</li>
             <li>Gemini</li>
@@ -944,8 +945,8 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
           </ul>
         </div>
         <div>
-          <p class="ai-desc">Preparing content and website structures for evolving AI-powered search experiences through AEO, GEO, entity optimization, and helpful, intent-driven content.</p>
-          <p class="ai-lede">AEO and GEO build on strong SEO fundamentals: clear entities, structured data, content that directly answers real questions, and authority signals AI systems can trust. I track <strong>visibility and citations</strong> across all four major answer engines — the same monitoring built into the Michigan law firm engagement below.</p>
+          <p class="ai-desc">Search is evolving beyond traditional blue links. I focus on preparing websites and content for AI-powered discovery through Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO).</p>
+          <p class="ai-lede">The approach combines clear content structure, entity optimization, relevant structured data, topical authority, and helpful, intent-driven information to improve content understanding and accessibility across AI-powered search experiences.</p>
         </div>
       </div>
       <div class="ai-methods">
