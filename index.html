@@ -215,7 +215,7 @@ section{padding:84px 0 12px}
   .focus-grid .focus-row:nth-child(3){border-bottom:none}
   .focus-block{margin-top:44px}
 }
-/* Guide lane: below gutter width the robot docks bottom-right over the
+/* Guide lane: below gutter width the guide docks bottom-right over the
    page during this section, so readable text stops short of its lane
    and can never slide underneath it. The photo and rules may pass
    behind it; words may not. */
@@ -503,7 +503,7 @@ footer{padding:38px 0 158px;color:var(--faint);font-size:13.5px;display:flex;jus
   transform:translate(-50%,80px);background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;
   padding:13px 22px;border-radius:999px;opacity:0;transition:transform .45s var(--ease),opacity .35s;z-index:99;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
-/* Scroll guide companion: the 3D robot travels with the page in a
+/* Scroll guide companion: the 3D girl guide travels with the page in a
    fixed layer above content but below nav/lightbox. It never takes
    clicks (pointer-events:none); taps near it are detected in JS. */
 #guideCompanion{position:fixed;left:0;top:0;z-index:45;pointer-events:none;
@@ -596,10 +596,10 @@ button.btn{font-family:inherit;border:none;cursor:pointer}
 .mc-result{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--accent);white-space:nowrap}
 @media(max-width:560px){.mc-result{margin-left:0;width:100%}}
 
-/* Robot speech bubble. Width is capped against the viewport and the
+/* Guide speech bubble. Width is capped against the viewport and the
    text wraps freely; JS also clamps --say-shift every frame while the
    bubble is shown so it can never cross a 12px screen-edge margin,
-   whichever side the robot docks on. */
+   whichever side the guide docks on. */
 .guide-say{position:absolute;bottom:calc(100% - 26px);
   width:min(148px,calc(100vw - 24px));overflow-wrap:break-word;text-wrap:balance;
   background:var(--surface);color:var(--ink);border:1.5px solid var(--line-strong);
@@ -613,7 +613,7 @@ button.btn{font-family:inherit;border:none;cursor:pointer}
   border-bottom:1.5px solid var(--line-strong);transform:rotate(45deg)}
 .guide-say.say-r{right:-6px}.guide-say.say-r::after{right:34px}
 .guide-say.say-l{left:0}.guide-say.say-l::after{left:34px}
-/* Phones: the robot docks fully on screen with a 10px margin, so the
+/* Phones: the guide docks fully on screen with a 10px margin, so the
    bubble aligns with the canvas edge on the dock side and the tail
    sits above the head; the JS clamp keeps it inside a 14px margin. */
 @media(max-width:640px){
@@ -624,7 +624,7 @@ button.btn{font-family:inherit;border:none;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.guide-say{transition:none}}
 
 /* ---------- Screenshot pages (one per case study, hash-routed) ----------
-   A full-screen view over the portfolio: its own scroll, the robot
+   A full-screen view over the portfolio: its own scroll, the girl
    guide hidden while it is open, and the lightbox still above it. */
 .shots-cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .shots-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;
@@ -2011,7 +2011,7 @@ if(serp && !reduced && window.matchMedia('(hover:hover) and (pointer:fine)').mat
    One staged scene tied to the work: a skyline of ranking bars rises in
    two depth rows, layered search-result panels settle in behind the
    headline, a gold growth path draws itself over the bars and a pulse
-   keeps travelling it. The robot guide lives in its own fixed layer
+   keeps travelling it. The girl guide lives in her own fixed layer
    (initGuideCompanion below) so it can travel the whole page. The
    camera dollies in on load, answers the pointer with lerped
    parallax, and pushes in gently on scroll.
@@ -2352,7 +2352,7 @@ function initHero3D(){
 }
 
 /* ===== Scroll guide companion =====
-   The robot guide is its own small fixed WebGL layer, choreographed
+   The girl guide is its own small fixed WebGL layer, choreographed
    against scroll position. Stops are anchored to real sections; as
    each section approaches, the guide travels (with a small hop arc
    and a lean into the movement) to that section's dock and settles
@@ -2366,7 +2366,7 @@ function initHero3D(){
    content column; on narrower screens and phones it travels along
    the bottom edge, alternating corners, smaller and clear of the
    shell's bottom bar. It never intercepts clicks: the layer is
-   pointer-events:none and a tap near the robot (not on a link or
+   pointer-events:none and a tap near the guide (not on a link or
    button) earns a hop and a wave. Hidden tab / open lightbox pause
    rendering; reduced motion gets one static docked pose; if WebGL
    fails the layer hides and the page stands on its own. */
@@ -2389,7 +2389,7 @@ function initGuideCompanion(){
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(38, 0.78, 0.1, 40);
     /* Pulled back from 5.55 and paired with a slightly larger canvas
-       (see metrics) so the robot keeps its on-screen size while both
+       (see metrics) so the guide keeps her on-screen size while both
        hands and the whole magnifying glass stay inside the frame
        with margin in every gesture, hop and travel lean. */
     camera.position.set(0, 0.22, 6.0);
@@ -2406,26 +2406,34 @@ function initGuideCompanion(){
     scene.add(warm);
 
     var sceneT = 0, waveUntil = -1, hopStart = -10;
-    /* ===== The SEO guide: a small hovering robot mascot =====
-       Off-white rounded body, pale-teal face screen, headset, sand antenna,
-       a magnifying glass in one hand and the other free to wave or
-       point. It is a mascot, not a likeness. */
+    /* ===== The SEO guide: a friendly animated girl character =====
+       Generic chibi-style 3D guide (not a likeness): warm skin, dark
+       hair in a bun with a sand bow, slate blazer over a cream top,
+       teal skirt and headset, sand accents, a magnifying glass in
+       one hand and the other free to wave or point. Same Slate +
+       Teal + Sand palette as the page. */
     var SEG = isSmall ? 24 : 40;
     function std(color, rough, metal, emissive, eInt){
       return new THREE.MeshStandardMaterial({color: color, roughness: rough,
         metalness: metal || 0, emissive: emissive || 0x000000,
         emissiveIntensity: eInt || 0});
     }
-    var matCream = std(0xf8f7f4, 0.42, 0.02, 0x2a2c26, 0.32);
-    var matMint  = std(0xd9e9e6, 0.5, 0, 0x1c2a2e, 0.3);
-    var matGreen = std(0x0f766e, 0.45, 0.05, 0x07332f, 0.35);
+    var matSkin  = std(0xf0bd93, 0.55, 0, 0x3a2417, 0.28);
+    var matSkinD = std(0xd99e72, 0.6, 0, 0x2e1c10, 0.25);
+    var matHair  = std(0x38271e, 0.5, 0.02, 0x140d09, 0.4);
+    var matTeal  = std(0x0f766e, 0.48, 0.04, 0x07332f, 0.38);
+    var matSlate = std(0x2b3a4f, 0.5, 0.04, 0x0d1622, 0.42);
+    var matCream = std(0xf8f7f4, 0.45, 0.02, 0x2a2c26, 0.3);
+    var matSand  = std(0xd6c7a8, 0.42, 0.08, 0x4a3d24, 0.38);
     var matGoldC = std(0xd6c7a8, 0.3, 0.35, 0x5c4c2c, 0.4);
-    var matDarkC = std(0x1e293b, 0.32, 0.08, 0x0a111c, 0.4);
-    var matEye   = std(0xcdeee8, 0.25, 0, 0x1a9e8f, 0.65);
-    var matPupil = std(0x101825, 0.3, 0);
-    var matAntenna = std(0xe8dcbc, 0.3, 0.2, 0x9a7f4a, 0.9);
-    var matCheek = new THREE.MeshStandardMaterial({color: 0xc9a86a, roughness: 0.6,
-      transparent: true, opacity: 0.5});
+    var matDarkC = std(0x1e293b, 0.35, 0.08, 0x0a111c, 0.4);
+    var matEyeW  = std(0xffffff, 0.25, 0, 0x555049, 0.35);
+    var matIris  = std(0x2b1c14, 0.22, 0, 0x0d0705, 0.3);
+    var matLip   = std(0xb5524f, 0.45, 0, 0x3d1414, 0.35);
+    /* The hair bow carries the old antenna-tip pulse in applyPose */
+    var matAntenna = std(0xe8dcbc, 0.35, 0.15, 0x9a7f4a, 0.55);
+    var matBlush = new THREE.MeshStandardMaterial({color: 0xe88a7a, roughness: 0.7,
+      transparent: true, opacity: 0.55});
     var matGlass = new THREE.MeshStandardMaterial({color: 0xbfe3dc, roughness: 0.12,
       metalness: 0.1, transparent: true, opacity: 0.16, depthWrite: false,
       side: THREE.DoubleSide});
@@ -2445,107 +2453,145 @@ function initGuideCompanion(){
       m.scale.set(sx, sy, sz);
       return m;
     }
+    function tube(parent, mat, x1, y1, z1, x2, y2, z2, r){
+      var a = new THREE.Vector3(x1, y1, z1), b = new THREE.Vector3(x2, y2, z2);
+      var d = b.clone().sub(a), len = d.length();
+      var m = part(parent, new THREE.CylinderGeometry(r, r, len, 12), mat,
+        (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+      return m;
+    }
 
-    /* Body: a lathed pear profile, flattened front-to-back */
-    var profile = [[0.001, 0.20], [0.32, 0.21], [0.48, 0.40], [0.545, 0.70],
-      [0.50, 1.00], [0.36, 1.19], [0.001, 1.26]].map(function(p){
+    /* Legs, socks and sneakers */
+    [-1, 1].forEach(function(s){
+      part(charGroup, new THREE.CapsuleGeometry(0.095, 0.24, 6, 16), matSkin, s * 0.185, 0.33, 0);
+      part(charGroup, new THREE.CylinderGeometry(0.102, 0.102, 0.13, 18), matCream, s * 0.185, 0.165, 0);
+      part(charGroup, new THREE.CylinderGeometry(0.104, 0.104, 0.038, 18), matTeal, s * 0.185, 0.215, 0);
+      ball(charGroup, matTeal, s * 0.185, 0.028, 0.05, 0.138, 0.032, 0.215); /* sole */
+      ball(charGroup, matCream, s * 0.185, 0.075, 0.05, 0.132, 0.072, 0.205); /* shoe */
+      ball(charGroup, matSand, s * 0.185, 0.128, 0.015, 0.112, 0.026, 0.045); /* strap */
+    });
+
+    /* Teal A-line skirt with a sand hem and belt */
+    var skirtProfile = [[0.001, 0.47], [0.50, 0.47], [0.535, 0.52], [0.47, 0.64],
+      [0.39, 0.80], [0.315, 0.93], [0.001, 0.95]].map(function(p){
         return new THREE.Vector2(p[0], p[1]);
       });
-    var body = part(charGroup, new THREE.LatheGeometry(profile, SEG), matCream, 0, 0, 0);
-    body.scale.z = 0.88;
-    ball(charGroup, matMint, 0, 0.70, 0.30, 0.36, 0.43, 0.20); /* belly panel */
-    var collar = part(charGroup, new THREE.TorusGeometry(0.30, 0.055, 12, SEG), matGoldC, 0, 1.22, 0);
-    collar.rotation.x = Math.PI / 2;
+    var skirt = part(charGroup, new THREE.LatheGeometry(skirtProfile, SEG), matTeal, 0, 0, 0);
+    skirt.scale.z = 0.9;
+    var hem = part(charGroup, new THREE.TorusGeometry(0.522, 0.028, 12, SEG), matSand, 0, 0.515, 0);
+    hem.rotation.x = Math.PI / 2;
+    hem.scale.set(1, 0.9, 1);
+    var belt = part(charGroup, new THREE.TorusGeometry(0.322, 0.032, 12, SEG), matSand, 0, 0.925, 0);
+    belt.rotation.x = Math.PI / 2;
+    belt.scale.set(1, 0.9, 1);
+    ball(charGroup, matGoldC, 0, 0.925, 0.30, 0.045, 0.038, 0.025); /* belt buckle */
 
-    /* Chest screen: mini ranking bars with a gold arrow, drawn once */
-    var chestC = document.createElement('canvas');
-    chestC.width = 256; chestC.height = 184;
-    (function(){
-      var x = chestC.getContext('2d');
-      x.beginPath();
-      x.moveTo(28, 4); x.arcTo(252, 4, 252, 180, 24); x.arcTo(252, 180, 4, 180, 24);
-      x.arcTo(4, 180, 4, 4, 24); x.arcTo(4, 4, 252, 4, 24); x.closePath();
-      x.fillStyle = '#1e293b'; x.fill();
-      x.strokeStyle = 'rgba(127,201,188,.5)'; x.lineWidth = 4; x.stroke();
-      var hs = [34, 56, 82, 116], cols = ['#0b5a53', '#0f766e', '#1a9e8f', '#7fc9bc'];
-      hs.forEach(function(h, i){
-        x.fillStyle = cols[i];
-        x.fillRect(34 + i * 44, 156 - h, 30, h);
+    /* Slate blazer over a cream top, teal lapels and neck bow */
+    var torsoProfile = [[0.001, 0.88], [0.30, 0.88], [0.355, 1.00], [0.35, 1.12],
+      [0.28, 1.22], [0.12, 1.27], [0.001, 1.28]].map(function(p){
+        return new THREE.Vector2(p[0], p[1]);
       });
-      x.strokeStyle = '#d6c7a8'; x.lineWidth = 7; x.lineCap = 'round'; x.lineJoin = 'round';
-      x.beginPath(); x.moveTo(42, 128); x.lineTo(92, 102); x.lineTo(140, 72); x.lineTo(196, 38); x.stroke();
-      x.beginPath(); x.moveTo(172, 34); x.lineTo(198, 34); x.lineTo(198, 60); x.stroke();
-      x.fillStyle = '#e8dcbc';
-      x.font = '700 30px Archivo, system-ui, sans-serif';
-      x.textAlign = 'left'; x.textBaseline = 'middle';
-      x.fillText('#1', 28, 34);
-    })();
-    var chestTex = new THREE.CanvasTexture(chestC);
-    chestTex.colorSpace = THREE.SRGBColorSpace;
-    var chest = part(charGroup, new THREE.PlaneGeometry(0.52, 0.375),
-      new THREE.MeshStandardMaterial({map: chestTex, transparent: true, roughness: 0.4,
-        emissive: 0xffffff, emissiveMap: chestTex, emissiveIntensity: 0.38}),
-      0, 0.82, 0.505);
-    chest.rotation.x = -0.07;
-    chest.castShadow = false;
+    var torso = part(charGroup, new THREE.LatheGeometry(torsoProfile, SEG), matSlate, 0, 0, 0);
+    torso.scale.z = 0.86;
+    ball(charGroup, matCream, 0, 1.10, 0.18, 0.19, 0.17, 0.17); /* inner top */
+    [-1, 1].forEach(function(s){
+      var lapel = ball(charGroup, matTeal, s * 0.15, 1.13, 0.27, 0.065, 0.15, 0.06);
+      lapel.rotation.z = -s * 0.45;
+      var wing = ball(charGroup, matTeal, s * 0.085, 1.13, 0.29, 0.075, 0.045, 0.035);
+      wing.rotation.z = s * 0.35;
+    });
+    ball(charGroup, matTeal, 0, 1.13, 0.31, 0.045, 0.045, 0.04); /* bow knot */
+    ball(charGroup, matGoldC, 0, 1.04, 0.30, 0.028, 0.028, 0.02); /* buttons */
+    ball(charGroup, matGoldC, 0, 0.965, 0.30, 0.028, 0.028, 0.02);
+    var pin = part(charGroup, new THREE.CylinderGeometry(0.046, 0.046, 0.02, 20), matSand, -0.20, 1.08, 0.255);
+    pin.rotation.x = Math.PI / 2 - 0.25;
+    ball(charGroup, matTeal, -0.20, 1.082, 0.27, 0.02, 0.02, 0.012); /* pin centre */
+    var collar = part(charGroup, new THREE.TorusGeometry(0.20, 0.038, 12, SEG), matSand, 0, 1.17, 0);
+    collar.rotation.x = Math.PI / 2 - 0.22;
+    part(charGroup, new THREE.CylinderGeometry(0.11, 0.12, 0.18, 16), matSkin, 0, 1.24, 0); /* neck */
 
-    /* Head on a neck pivot so it can look toward the pointer */
+    /* Head on a neck pivot so she can look toward the pointer */
     var charHead = new THREE.Group();
-    charHead.position.set(0, 1.26, 0);
+    charHead.position.set(0, 1.30, 0);
     charGroup.add(charHead);
-    ball(charHead, matCream, 0, 0.30, 0, 0.60, 0.52, 0.52);
-    ball(charHead, matDarkC, 0, 0.28, 0.34, 0.47, 0.38, 0.20); /* face screen */
+    /* Hair: back mass, cap, fringe, side locks and a top bun */
+    ball(charHead, matHair, 0, 0.05, -0.24, 0.47, 0.38, 0.22);
+    ball(charHead, matHair, 0, 0.42, -0.09, 0.55, 0.53, 0.50);
+    ball(charHead, matHair, 0, 0.64, 0.24, 0.45, 0.19, 0.21); /* fringe */
+    [-1, 1].forEach(function(s){
+      ball(charHead, matHair, s * 0.50, 0.04, -0.02, 0.135, 0.36, 0.17); /* side lock */
+      ball(charHead, matSkin, s * 0.49, 0.30, 0.02, 0.07, 0.09, 0.06); /* ear */
+    });
+    ball(charHead, matHair, 0.32, 0.84, -0.06, 0.19, 0.19, 0.19); /* bun */
+    [-1, 1].forEach(function(s){
+      var bowWing = ball(charHead, matAntenna, 0.32 + s * 0.085, 0.97, 0.06, 0.085, 0.05, 0.035);
+      bowWing.rotation.z = s * 0.4;
+    });
+    ball(charHead, matAntenna, 0.32, 0.97, 0.075, 0.042, 0.042, 0.035); /* bow knot */
+    /* Face */
+    ball(charHead, matSkin, 0, 0.32, 0.02, 0.50, 0.47, 0.46);
     var eyes = [], pupils = [];
     [-1, 1].forEach(function(s){
       var eye = new THREE.Group();
-      eye.position.set(s * 0.185, 0.36, 0.515);
+      eye.position.set(s * 0.175, 0.34, 0.44);
       charHead.add(eye);
-      ball(eye, matEye, 0, 0, 0, 0.088, 0.118, 0.05);
-      var pupil = ball(eye, matPupil, 0, 0.01, 0.038, 0.040, 0.058, 0.03);
-      ball(eye, matEye, 0.022, 0.045, 0.058, 0.016, 0.016, 0.01); /* glint */
+      ball(eye, matEyeW, 0, 0, 0, 0.085, 0.105, 0.045);
+      var pupil = ball(eye, matIris, 0, 0.005, 0.035, 0.055, 0.075, 0.028);
+      ball(eye, matEyeW, 0.02, 0.04, 0.06, 0.017, 0.017, 0.01); /* glint */
+      var lash = part(eye, new THREE.TorusGeometry(0.092, 0.016, 8, 24, Math.PI),
+        matIris, s * 0.012, 0.045, 0.028);
+      lash.scale.y = 0.85;
+      lash.castShadow = false;
+      var wingL = part(eye, new THREE.CapsuleGeometry(0.013, 0.05, 4, 8),
+        matIris, s * 0.098, 0.06, 0.02);
+      wingL.rotation.z = -s * 1.15;
+      wingL.castShadow = false;
       eyes.push(eye);
       pupils.push(pupil);
-      ball(charHead, matCheek, s * 0.33, 0.17, 0.455, 0.078, 0.046, 0.02).castShadow = false;
+      var blush = ball(charHead, matBlush, s * 0.30, 0.20, 0.37, 0.085, 0.05, 0.025);
+      blush.rotation.y = -s * 0.45;
+      blush.castShadow = false;
     });
-    var smile = part(charHead, new THREE.TorusGeometry(0.115, 0.021, 10, 28, Math.PI),
-      matEye, 0, 0.205, 0.525);
+    ball(charHead, matSkinD, 0, 0.26, 0.465, 0.025, 0.035, 0.02).castShadow = false; /* nose */
+    var smile = part(charHead, new THREE.TorusGeometry(0.085, 0.018, 10, 28, Math.PI),
+      matLip, 0, 0.185, 0.455);
     smile.rotation.z = Math.PI;
     smile.castShadow = false;
-    /* Headset: band over the top, green ear cups with gold caps */
-    part(charHead, new THREE.TorusGeometry(0.62, 0.045, 12, SEG, Math.PI), matGreen, 0, 0.32, 0);
+    /* Headset: teal band over the hair, ear cups with gold caps,
+       and a mic boom curving toward her mouth */
+    part(charHead, new THREE.TorusGeometry(0.565, 0.04, 12, SEG, Math.PI), matTeal, 0, 0.36, -0.02);
     [-1, 1].forEach(function(s){
-      var cup = part(charHead, new THREE.CylinderGeometry(0.175, 0.175, 0.13, SEG), matGreen, s * 0.60, 0.30, 0);
+      var cup = part(charHead, new THREE.CylinderGeometry(0.16, 0.16, 0.12, SEG), matTeal, s * 0.545, 0.32, 0);
       cup.rotation.z = Math.PI / 2;
-      var cap = part(charHead, new THREE.CylinderGeometry(0.10, 0.10, 0.05, SEG), matGoldC, s * 0.685, 0.30, 0);
+      var cap = part(charHead, new THREE.CylinderGeometry(0.09, 0.09, 0.05, SEG), matGoldC, s * 0.615, 0.32, 0);
       cap.rotation.z = Math.PI / 2;
     });
-    /* Antenna with a softly pulsing gold tip */
-    var antenna = new THREE.Group();
-    antenna.position.set(-0.28, 0.70, 0);
-    antenna.rotation.z = 0.34;
-    charHead.add(antenna);
-    part(antenna, new THREE.CylinderGeometry(0.024, 0.024, 0.24, 10), matGoldC, 0, 0.12, 0);
-    ball(antenna, matAntenna, 0, 0.30, 0, 0.085, 0.085, 0.085);
+    tube(charHead, matDarkC, 0.53, 0.22, 0.08, 0.38, 0.10, 0.30, 0.02);
+    tube(charHead, matDarkC, 0.38, 0.10, 0.30, 0.27, 0.12, 0.42, 0.02);
+    ball(charHead, matDarkC, 0.255, 0.125, 0.44, 0.045, 0.045, 0.045); /* mic foam */
+    ball(charHead, matGoldC, 0.285, 0.12, 0.415, 0.028, 0.028, 0.028);
 
     /* Arms on shoulder pivots. Local -Y is "down the arm";
        rotation.z swings the hand out, up, or overhead. */
     function makeArm(side, z){
       var arm = new THREE.Group();
-      arm.position.set(side * 0.50, 1.08, z);
+      arm.position.set(side * 0.42, 1.14, z);
       charGroup.add(arm);
-      ball(arm, matGreen, 0, 0, 0, 0.165, 0.165, 0.165); /* shoulder pad */
-      part(arm, new THREE.CapsuleGeometry(0.105, 0.30, 6, 16), matCream, 0, -0.24, 0);
-      part(arm, new THREE.CylinderGeometry(0.122, 0.122, 0.09, 20), matGoldC, 0, -0.435, 0);
-      ball(arm, matCream, 0, -0.53, 0, 0.13, 0.13, 0.13); /* hand */
+      ball(arm, matSlate, 0, 0, 0, 0.15, 0.15, 0.15); /* blazer shoulder */
+      part(arm, new THREE.CapsuleGeometry(0.105, 0.16, 6, 16), matSlate, 0, -0.17, 0); /* sleeve */
+      part(arm, new THREE.CylinderGeometry(0.11, 0.11, 0.07, 18), matTeal, 0, -0.30, 0); /* cuff */
+      part(arm, new THREE.CapsuleGeometry(0.082, 0.15, 6, 14), matSkin, 0, -0.42, 0); /* forearm */
+      ball(arm, matSkin, 0, -0.56, 0, 0.11, 0.12, 0.11); /* hand */
       return arm;
     }
     var armR = makeArm(1, 0.10);  /* pointing / waving arm, shoulder forward */
-    var finger = part(armR, new THREE.CapsuleGeometry(0.042, 0.10, 6, 12), matCream, 0, -0.69, 0);
+    var finger = part(armR, new THREE.CapsuleGeometry(0.04, 0.10, 6, 12), matSkin, 0, -0.71, 0);
     var armL = makeArm(-1, 0.02); /* magnifying-glass arm */
 
     /* Magnifying glass held out to the side, lens toward the viewer */
     var mag = new THREE.Group();
-    mag.position.set(0, -0.53, 0.06);
+    mag.position.set(0, -0.56, 0.06);
     armL.add(mag);
     var lens = part(mag, new THREE.TorusGeometry(0.24, 0.044, 14, SEG), matGoldC, -0.16, -0.36, 0.14);
     var lensIn = part(mag, new THREE.TorusGeometry(0.20, 0.013, 8, SEG),
@@ -2554,20 +2600,15 @@ function initGuideCompanion(){
     var glass = part(mag, new THREE.CircleGeometry(0.232, SEG), matGlass, -0.16, -0.36, 0.14);
     glass.castShadow = false;
     glass.renderOrder = 3;
-    var handle = part(mag, new THREE.CylinderGeometry(0.046, 0.052, 0.34, 14), matGreen, -0.055, -0.11, 0.10);
+    var handle = part(mag, new THREE.CylinderGeometry(0.046, 0.052, 0.34, 14), matTeal, -0.055, -0.11, 0.10);
     handle.rotation.z = -0.42;
     handle.rotation.x = 0.18;
 
-    /* Dangling feet, a gold hover ring and a soft contact shadow */
-    [-1, 1].forEach(function(s){
-      part(charGroup, new THREE.CylinderGeometry(0.085, 0.095, 0.20, 16), matGreen, s * 0.22, 0.14, 0);
-      ball(charGroup, matGreen, s * 0.22, 0.035, 0.07, 0.155, 0.095, 0.235);
-      ball(charGroup, matGoldC, s * 0.22, 0.012, 0.07, 0.16, 0.035, 0.24);
-    });
-    var ringMat = new THREE.MeshStandardMaterial({color: 0xd6c7a8, roughness: 0.35,
-      metalness: 0.3, emissive: 0x7a653c, emissiveIntensity: 0.55,
-      transparent: true, opacity: 0.9});
-    var hoverRing = part(charGroup, new THREE.TorusGeometry(0.52, 0.034, 12, SEG), ringMat, 0, -0.14, 0);
+    /* A soft sand ground ring under her shoes and a contact shadow */
+    var ringMat = new THREE.MeshStandardMaterial({color: 0xd6c7a8, roughness: 0.4,
+      metalness: 0.2, emissive: 0x7a653c, emissiveIntensity: 0.45,
+      transparent: true, opacity: 0.55});
+    var hoverRing = part(charGroup, new THREE.TorusGeometry(0.56, 0.028, 12, SEG), ringMat, 0, 0.012, 0.02);
     hoverRing.rotation.x = Math.PI / 2;
     hoverRing.castShadow = false;
     var shadowC = document.createElement('canvas');
@@ -2580,15 +2621,15 @@ function initGuideCompanion(){
     sg.fillRect(0, 0, 128, 128);
     var blobMat = new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(shadowC),
       transparent: true, opacity: 0.5, depthWrite: false});
-    var blob = part(charGroup, new THREE.PlaneGeometry(1.55, 0.62), blobMat, 0, -0.42, -0.05);
+    var blob = part(charGroup, new THREE.PlaneGeometry(1.45, 0.5), blobMat, 0, -0.03, -0.18);
     blob.castShadow = false;
     blob.renderOrder = 1;
 
-    /* A warm light of its own, so it sits in the scene's lighting */
+    /* A warm light of her own, so she sits in the scene's lighting */
     var charLight = new THREE.PointLight(0xf0e4c8, 5, 7);
     charLight.position.set(0.9, 1.7, 1.7);
     charGroup.add(charLight);
-    charGroup.position.y = -1.02;
+    charGroup.position.y = -1.14;
 
     function clamp01(x){ return Math.max(0, Math.min(1, x)); }
     function lerp(a, b, t){ return a + (b - a) * t; }
@@ -2596,7 +2637,7 @@ function initGuideCompanion(){
     function easeOutBack(x){ var c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
 
     /* Gesture presets. Arm rotation.z: 0 = hanging down, positive
-       swings the hand out to the robot's right and up overhead. */
+       swings the hand out to the guide's right and up overhead. */
     var POSES = {
       wave:    {armR: 2.78, armL: -0.78, armLx: -0.28, mag: 0.78, magX: 0.22,
                 headX: 0.00, headY: 0.00, headZ: 0.09, wave: 1, finger: 0.18, squint: 0, pupilY: 0},
@@ -2732,7 +2773,7 @@ function initGuideCompanion(){
       pointerY = clamp01(e.clientY / Math.max(vh, 1)) * 2 - 1;
     }, {passive: true});
 
-    /* Tap the robot itself: hop + wave. Clicks pass through the
+    /* Tap the guide herself: hop + wave. Clicks pass through the
        layer, so links and buttons underneath keep working. */
     var curX = null, curY = null;
     document.addEventListener('pointerdown', function(e){
@@ -2751,7 +2792,7 @@ function initGuideCompanion(){
       var hopP = reduced ? 1 : clamp01((t - hopStart) / 0.65);
       var hopY = Math.sin(hopP * Math.PI) * 0.34 * idle;
       var bob = Math.sin(t * 1.7) * 0.05 * idle;
-      charGroup.position.y = -1.02 + bob + hopY;
+      charGroup.position.y = -1.14 + bob + hopY;
       charGroup.rotation.y = facing + (hasPointer && !reduced ? pointerX * 0.08 : 0);
       charGroup.rotation.z = lean + Math.sin(t * 1.7 + 0.6) * 0.018 * idle;
       var waveA = 2.78 + Math.sin(t * 11) * 0.38;
@@ -2779,9 +2820,9 @@ function initGuideCompanion(){
         pu.position.x = hasPointer && !reduced ? pointerX * 0.028 : 0;
         pu.position.y = 0.01 + pose.pupilY - (hasPointer && !reduced ? pointerY * 0.02 : 0);
       });
-      matAntenna.emissiveIntensity = reduced ? 0.9 : 0.85 + Math.sin(t * 3.2) * 0.45;
+      matAntenna.emissiveIntensity = reduced ? 0.55 : 0.55 + Math.sin(t * 3.2) * 0.18;
       hoverRing.scale.setScalar(1 + Math.sin(t * 2.4) * 0.035 * idle);
-      ringMat.opacity = 0.75 + Math.sin(t * 2.4) * 0.18 * idle;
+      ringMat.opacity = 0.5 + Math.sin(t * 2.4) * 0.1 * idle;
       blobMat.opacity = 0.5 - bob * 1.6 - hopY * 0.55;
       blob.scale.setScalar(1 - bob * 0.7 - hopY * 0.35);
     }
