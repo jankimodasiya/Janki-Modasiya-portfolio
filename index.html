@@ -96,8 +96,9 @@ nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,
   .hero-in{min-height:min(calc(100vh - 60px),1000px);min-height:min(calc(100svh - 60px),1000px)}
 }
 @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:44px;padding-top:52px;padding-bottom:60px}}
-.avail{display:inline-flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:600;color:var(--dark-muted)}
-.avail i{width:7px;height:7px;border-radius:50%;background:#34b3a3;flex:none;margin-top:8px}
+.avail{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;line-height:1.45;color:var(--dark-ink);
+  border:1px solid rgba(52,179,163,.45);background:rgba(52,179,163,.12);border-radius:999px;padding:7px 14px 7px 12px}
+.avail i{width:7px;height:7px;border-radius:50%;background:#34b3a3;flex:none;box-shadow:0 0 0 4px rgba(52,179,163,.18)}
 .hero h1{font-size:clamp(52px,7.2vw,84px);margin:18px 0 4px}
 .hero h1 em{font-style:italic;color:var(--sand)}
 .role{font-size:clamp(16px,2vw,19px);font-weight:600;color:var(--dark-ink)}
@@ -752,6 +753,7 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
+      <p class="avail rise" style="--d:.05s"><i aria-hidden="true"></i>Available for freelance, agency &amp; collaborative roles</p>
       <h1 class="rise" style="--d:.14s">Janki<br>Modasiya<em>.</em></h1>
       <p class="role rise" style="--d:.24s">SEO Specialist &amp; Organic Growth Strategist</p>
       <p class="lede rise" style="--d:.34s">Helping businesses grow through data-driven SEO strategies, technical optimization, and search-focused content. Turning search opportunities into <strong>measurable revenue, leads, and bookings</strong>.</p>
