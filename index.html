@@ -326,20 +326,13 @@ section{padding:48px 0 4px}
   .shots-page:not([hidden]) .grow-fill{animation:growBar 1.1s var(--ease) both;animation-delay:var(--gd,.15s)}
   @keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(var(--w,1))}}
 }
-/* Problem and Solution face each other: Problem on the left,
-   Solution (with its phases stacked) on the right, headings level.
-   The Problem column stays in view while the longer Solution
-   scrolls past it, so neither side sits empty. */
-.case-body{margin-top:32px;padding-top:28px;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-.case-body>div:first-child{padding-right:48px}
-.case-body>div:last-child{padding-left:48px;border-left:1px solid var(--line)}
-@media(min-width:881px) and (min-height:760px){
-  .case-body>div:first-child{position:sticky;top:88px}}
-@media(max-width:880px){.case-body{grid-template-columns:minmax(0,1fr);margin-top:28px;padding-top:24px}
-  .case-body>div:first-child{padding-right:0}
-  .case-body>div:last-child{padding-left:0;border-left:none;
-    margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}}
+/* Problem first, then Solution below it — stacked vertically at
+   full readable width, same on desktop and mobile. */
+.case-body{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.case-body>div{max-width:860px}
+.case-body>div:last-child{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:880px){.case-body{margin-top:24px;padding-top:20px}
+  .case-body>div:last-child{margin-top:24px;padding-top:20px}}
 .case-body h4{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
   color:var(--faint);margin:0 0 14px}
 .case-body p{color:var(--muted);font-size:15.5px;line-height:1.7}
