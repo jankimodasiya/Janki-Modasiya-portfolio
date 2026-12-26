@@ -599,7 +599,17 @@ button.btn{font-family:inherit;border:none;cursor:pointer}
    before/after screenshots. Its own scroll, and the lightbox
    still above it. */
 .case-content{margin-bottom:36px}
-.case-proof-head{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:22px}
+.case-proof-head{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:22px;display:block;container-type:inline-size}
+.proof-head-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
+/* Performance Highlights intro is a single line on desktop: full
+   container width, sized to fit without wrapping (--perf-fit is a
+   per-line starting size in container units; the fit script below
+   refines it to the exact width). Below desktop it wraps normally. */
+@media(min-width:1024px){
+  .case-proof-head .perf-intro{max-width:none;width:100%;white-space:nowrap;line-height:1.5;
+    font-size:13px;font-size:min(15.5px,calc(var(--perf-fit,1)*1cqw))}
+}
+@media print{.case-proof-head .perf-intro{white-space:normal;font-size:15.5px!important}}
 body.shots-open{overflow:hidden}
 .shots-page{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -1142,7 +1152,7 @@ body.contact-lock{overflow:hidden}
           </div>
         </div>
 </div>
-    <div class="proof-head case-proof-head"><div><h4>Performance Highlights</h4><p class="perf-intro">Every key result is backed by performance screenshots from Google Search Console, GA4, Ahrefs, and e-commerce revenue reports.</p></div><span class="hint">Tap any screenshot to view full size</span></div>
+    <div class="proof-head case-proof-head"><div class="proof-head-top"><h4>Performance Highlights</h4><span class="hint">Tap any screenshot to view full size</span></div><p class="perf-intro" style="--perf-fit:1.38">Every key result is backed by performance screenshots from Google Search Console, GA4, Ahrefs, and e-commerce revenue reports.</p></div>
     <div class="shot-grid">
     <div class="shot-block">
       <figure class="shot-fig shot-card">
@@ -1231,7 +1241,7 @@ body.contact-lock{overflow:hidden}
           </div>
         </div>
 </div>
-    <div class="proof-head case-proof-head"><div><h4>Performance Highlights</h4><p class="perf-intro">Every key result is supported by performance screenshots from Google Search Console (GSC), Google Analytics 4 (GA4), Google Business Profile (GBP), and patient inquiry reports.</p></div><span class="hint">Tap any screenshot to view full size</span></div>
+    <div class="proof-head case-proof-head"><div class="proof-head-top"><h4>Performance Highlights</h4><span class="hint">Tap any screenshot to view full size</span></div><p class="perf-intro" style="--perf-fit:.99">Every key result is supported by performance screenshots from Google Search Console (GSC), Google Analytics 4 (GA4), Google Business Profile (GBP), and patient inquiry reports.</p></div>
     <div class="shot-grid">
     <div class="shot-block">
       <figure class="shot-fig shot-card">
@@ -1317,7 +1327,7 @@ body.contact-lock{overflow:hidden}
           </div>
         </div>
 </div>
-    <div class="proof-head case-proof-head"><div><h4>Performance Highlights</h4><p class="perf-intro">Key results are supported by screenshots from Google Search Console (GSC), Google Analytics 4 (GA4), Google Business Profile (GBP), and client inquiry reports.</p></div><span class="hint">Tap any screenshot to view full size</span></div>
+    <div class="proof-head case-proof-head"><div class="proof-head-top"><h4>Performance Highlights</h4><span class="hint">Tap any screenshot to view full size</span></div><p class="perf-intro" style="--perf-fit:1.09">Key results are supported by screenshots from Google Search Console (GSC), Google Analytics 4 (GA4), Google Business Profile (GBP), and client inquiry reports.</p></div>
     <div class="shot-grid">
     <div class="shot-block">
       <figure class="shot-fig shot-card">
@@ -1705,6 +1715,44 @@ if(processEl && !reduced){
   window.addEventListener('hashchange', sync);
   window.addEventListener('popstate', sync);
   sync();
+})();
+
+/* Performance Highlights intro: one line on desktop. The CSS gives
+   each line a safe starting size; here it is scaled to exactly fill
+   the container width (never above the original 15.5px). Below
+   desktop the inline size is cleared and the line wraps as before. */
+(function(){
+  var lines = document.querySelectorAll('.case-proof-head .perf-intro');
+  if(!lines.length) return;
+  function fit(){
+    var desktop = window.innerWidth >= 1024;
+    lines.forEach(function(el){
+      el.style.fontSize = '';
+      if(!desktop || !el.clientWidth) return;
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var textWidth = range.getBoundingClientRect().width;
+      if(!textWidth) return;
+      var current = parseFloat(window.getComputedStyle(el).fontSize);
+      var fitted = Math.min(15.5, current * el.clientWidth / textWidth * 0.995);
+      el.style.fontSize = fitted.toFixed(2) + 'px';
+    });
+  }
+  var tick = false;
+  function queue(){
+    if(tick) return;
+    tick = true;
+    requestAnimationFrame(function(){ tick = false; fit(); });
+  }
+  window.addEventListener('resize', queue);
+  window.addEventListener('hashchange', queue);
+  window.addEventListener('popstate', queue);
+  /* Case pages open via pushState on click, with no hashchange */
+  document.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('[data-case-page]')) queue();
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  queue();
 })();
 
 document.getElementById('yr').textContent = new Date().getFullYear();
