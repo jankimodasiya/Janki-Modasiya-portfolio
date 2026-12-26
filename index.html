@@ -81,15 +81,28 @@ nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,
 
 /* ---------- Hero ---------- */
 .hero{background:var(--dark);color:var(--dark-ink);position:relative;overflow:hidden}
-#hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-/* Shade pools behind the headline (upper left) and lifts where the
-   3D guide character hovers, so both stay readable. */
-.hero-shade{position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(78% 72% at 16% 36%,rgba(18,26,38,.88) 0%,rgba(18,26,38,.52) 46%,rgba(18,26,38,.10) 74%,rgba(18,26,38,.04) 100%),
-  linear-gradient(0deg,rgba(18,26,38,.38),transparent 30%)}
-@media(max-width:880px){.hero-shade{background:
-  radial-gradient(95% 58% at 18% 16%,rgba(18,26,38,.86) 0%,rgba(18,26,38,.50) 52%,rgba(18,26,38,.14) 82%),
-  linear-gradient(180deg,rgba(18,26,38,.22),rgba(18,26,38,.16) 46%,rgba(18,26,38,.52))}}
+/* Calm decoration only, kept to the empty right side: a soft teal
+   glow above the search-results sheet, a faint sand wash at the
+   lower-right corner, and two thin concentric rings slipping off
+   the right edge. Nothing sits behind the name, headline or
+   buttons, so the text reads on plain slate. */
+.hero-decor{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(620px 420px at 96% -12%,rgba(26,158,143,.22),transparent 65%),
+  radial-gradient(520px 380px at 108% 112%,rgba(214,199,168,.13),transparent 65%),
+  linear-gradient(115deg,#1a2536 0%,var(--dark) 46%,#223249 100%)}
+.hero-decor::before,.hero-decor::after{content:"";position:absolute;border-radius:50%;
+  border:1px solid rgba(214,199,168,.20)}
+.hero-decor::before{width:560px;height:560px;right:-260px;top:-210px}
+.hero-decor::after{width:380px;height:380px;right:-170px;top:-120px;
+  border-color:rgba(52,179,163,.22)}
+@media(max-width:880px){
+  .hero-decor{background:
+    radial-gradient(420px 300px at 112% -8%,rgba(26,158,143,.16),transparent 65%),
+    radial-gradient(380px 280px at 112% 108%,rgba(214,199,168,.10),transparent 65%),
+    linear-gradient(160deg,#1a2536 0%,var(--dark) 52%,#223249 100%)}
+  .hero-decor::before{width:340px;height:340px;right:-245px;top:-190px}
+  .hero-decor::after{width:230px;height:230px;right:-165px;top:-135px}
+}
 .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;
   padding-top:60px;padding-bottom:158px}
 @media(min-width:881px){
@@ -758,8 +771,7 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="hero3d" aria-hidden="true"></canvas>
-  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-decor" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
       <p class="avail rise" style="--d:.05s"><i aria-hidden="true"></i>Available for freelance, agency &amp; collaborative roles</p>
@@ -1805,350 +1817,6 @@ if(serp && !reduced && window.matchMedia('(hover:hover) and (pointer:fine)').mat
 }
 
 
-/* ===== Hero 3D: the climb to #1 =====
-   One staged scene tied to the work: a skyline of ranking bars rises in
-   two depth rows, layered search-result panels settle in behind the
-   headline, a gold growth path draws itself over the bars and a pulse
-   keeps travelling it. The girl guide lives in her own fixed layer
-   (initGuideCompanion below) so it can travel the whole page. The
-   camera dollies in on load, answers the pointer with lerped
-   parallax, and pushes in gently on scroll.
-   Phones get fewer particles, no shadows and a capped pixel ratio;
-   reduced motion gets one static final frame; if WebGL fails the
-   canvas hides and the hero copy stands on its own. */
-function initHero3D(){
-  var canvas = document.getElementById('hero3d');
-  var hero = document.querySelector('.hero');
-  if(!canvas || typeof THREE === 'undefined') return;
-  try{
-    var isSmall = window.innerWidth < 640;
-    var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: !isSmall, alpha: true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1 : 1.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = !isSmall;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
-    canvas.addEventListener('webglcontextlost', function(e){
-      e.preventDefault();
-      canvas.style.display = 'none';
-    });
-
-    var scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x1e293b, 16, 34);
-    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
-
-    scene.add(new THREE.AmbientLight(0xe6e0cf, 0.72));
-    var key = new THREE.DirectionalLight(0xffffff, 2.0);
-    key.position.set(6, 10, 7);
-    if(!isSmall){
-      key.castShadow = true;
-      key.shadow.mapSize.set(1024, 1024);
-      key.shadow.camera.left = -10; key.shadow.camera.right = 10;
-      key.shadow.camera.top = 10; key.shadow.camera.bottom = -6;
-      key.shadow.camera.near = 2; key.shadow.camera.far = 32;
-      key.shadow.bias = -0.0006;
-    }
-    scene.add(key);
-    var rim = new THREE.PointLight(0x1a9e8f, 34, 30);
-    rim.position.set(-7, 4, -3);
-    scene.add(rim);
-    var warm = new THREE.PointLight(0xd6c7a8, 16, 18);
-    warm.position.set(5, 3.4, 3);
-    scene.add(warm);
-
-    var world = new THREE.Group();
-    scene.add(world);
-    var baseY = -0.95, camZ = 12;
-    var FLOOR = -2.4;
-
-    /* Floor the skyline stands on, fogged into the hero background */
-    var floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(70, 44),
-      new THREE.MeshStandardMaterial({color: 0x182233, roughness: 0.95, metalness: 0})
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.set(0, FLOOR, -6);
-    floor.receiveShadow = true;
-    world.add(floor);
-    var grid = new THREE.GridHelper(36, 36, 0x1a9e8f, 0x2c3e55);
-    grid.position.set(0, FLOOR + 0.01, -3);
-    grid.material.transparent = true;
-    grid.material.opacity = 0.15;
-    world.add(grid);
-
-    /* Ranking skyline — a darker back row gives the front row depth */
-    var bars = [], caps = [];
-    function addRow(heights, x0, step, z, width, cA, cB, withCaps, delay0){
-      heights.forEach(function(h, i){
-        var geo = new THREE.BoxGeometry(width, 1, width);
-        geo.translate(0, 0.5, 0);
-        var col = cA.clone().lerp(cB, heights.length > 1 ? i / (heights.length - 1) : 1);
-        var bar = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-          color: col, roughness: 0.46, metalness: 0.05,
-          emissive: col.clone().multiplyScalar(0.26)
-        }));
-        bar.position.set(x0 + i * step, FLOOR, z + Math.sin(i * 1.3) * 0.22);
-        bar.scale.y = 0.001;
-        bar.castShadow = !isSmall;
-        bar.userData = {h: h, delay: delay0 + i * 0.1};
-        if(withCaps){
-          bar.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),
-            new THREE.LineBasicMaterial({color: 0xa8d8d0, transparent: true, opacity: 0.2})));
-          var cap = new THREE.Mesh(new THREE.SphereGeometry(0.09, 18, 14),
-            new THREE.MeshStandardMaterial({color: 0xd6c7a8, emissive: 0x7a653c,
-              emissiveIntensity: 0.5, roughness: 0.35}));
-          cap.position.set(bar.position.x, FLOOR, bar.position.z);
-          cap.scale.setScalar(0.001);
-          cap.userData = {delay: delay0 + 0.45 + i * 0.1};
-          world.add(cap);
-          caps.push(cap);
-        }
-        world.add(bar);
-        bars.push(bar);
-      });
-    }
-    addRow([1.0, 1.5, 1.9, 2.5, 3.2, 4.0, 5.0, 5.9, 6.8], -4.4, 1.1, -2.7, 0.82,
-      new THREE.Color(0x24344a), new THREE.Color(0x3d5878), false, 0.05);
-    addRow([0.7, 1.15, 1.55, 2.05, 2.65, 3.35, 4.25], -3.3, 1.1, -0.7, 0.74,
-      new THREE.Color(0x0b5a53), new THREE.Color(0x1a9e8f), true, 0.22);
-
-    /* Layered search-result panels floating at depth */
-    function panelTexture(chip){
-      var c = document.createElement('canvas');
-      c.width = 512; c.height = 320;
-      var x = c.getContext('2d');
-      function rr(px, py, w, h, r){
-        x.beginPath();
-        x.moveTo(px + r, py);
-        x.arcTo(px + w, py, px + w, py + h, r);
-        x.arcTo(px + w, py + h, px, py + h, r);
-        x.arcTo(px, py + h, px, py, r);
-        x.arcTo(px, py, px + w, py, r);
-        x.closePath();
-      }
-      rr(3, 3, 506, 314, 26);
-      x.fillStyle = '#1a2636'; x.fill();
-      x.strokeStyle = 'rgba(168,216,208,.35)'; x.lineWidth = 3; x.stroke();
-      x.beginPath(); x.arc(52, 54, 17, 0, Math.PI * 2);
-      x.fillStyle = '#1a9e8f'; x.fill();
-      rr(84, 44, 150, 19, 9); x.fillStyle = 'rgba(248,247,244,.75)'; x.fill();
-      rr(84, 72, 104, 13, 6); x.fillStyle = 'rgba(188,197,209,.55)'; x.fill();
-      rr(38, 118, 356, 27, 13); x.fillStyle = '#7fc9bc'; x.fill();
-      rr(38, 168, 436, 17, 8); x.fillStyle = 'rgba(188,197,209,.6)'; x.fill();
-      rr(38, 200, 392, 17, 8); x.fillStyle = 'rgba(188,197,209,.45)'; x.fill();
-      rr(38, 232, 268, 17, 8); x.fillStyle = 'rgba(188,197,209,.32)'; x.fill();
-      rr(398, 262, 76, 36, 10); x.fillStyle = '#d6c7a8'; x.fill();
-      x.fillStyle = '#1e293b';
-      x.font = '700 24px Archivo, system-ui, sans-serif';
-      x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(chip, 436, 281);
-      var tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      return tex;
-    }
-    var panels = [];
-    function addPanel(chip, pos, rotY, scale, delay){
-      var side = new THREE.MeshStandardMaterial({color: 0x141f2e, roughness: 0.6,
-        transparent: true, opacity: 0});
-      var face = new THREE.MeshStandardMaterial({map: panelTexture(chip), roughness: 0.55,
-        transparent: true, opacity: 0});
-      var m = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.68, 0.09),
-        [side, side, side, side, face, side]);
-      m.position.copy(pos);
-      m.rotation.y = rotY;
-      m.scale.setScalar(scale);
-      m.castShadow = !isSmall;
-      m.userData = {pos: pos.clone(), rotY: rotY, delay: delay, mats: [side, face]};
-      world.add(m);
-      panels.push(m);
-    }
-    if(isSmall){
-      addPanel('#1', new THREE.Vector3(-1.85, 4.7, -3.2), 0.34, 0.8, 0.55);
-      addPanel('#3', new THREE.Vector3(1.95, 5.4, -2.4), -0.3, 0.84, 0.75);
-    } else {
-      addPanel('#1', new THREE.Vector3(-5.0, 2.3, -3.2), 0.38, 1.0, 0.55);
-      addPanel('#3', new THREE.Vector3(5.2, 2.75, -2.4), -0.34, 1.05, 0.75);
-    }
-    if(!isSmall) addPanel('AI', new THREE.Vector3(0.1, 4.05, -5.6), 0.07, 0.88, 0.95);
-
-    /* Sand growth path that draws itself over the bars */
-    var curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-3.85, -1.5, 0.85),
-      new THREE.Vector3(-2.2, -0.98, 0.95),
-      new THREE.Vector3(-0.6, -0.28, 0.9),
-      new THREE.Vector3(1.0, 0.62, 0.95),
-      new THREE.Vector3(2.5, 1.62, 0.9),
-      new THREE.Vector3(3.9, 2.62, 0.85)
-    ]);
-    var tubeGeo = new THREE.TubeGeometry(curve, 120, 0.055, 10, false);
-    var tubeTotal = tubeGeo.index.count;
-    var goldMat = new THREE.MeshStandardMaterial({color: 0xd6c7a8, emissive: 0x7a653c,
-      emissiveIntensity: 0.8, roughness: 0.32, metalness: 0.2});
-    var tube = new THREE.Mesh(tubeGeo, goldMat);
-    tubeGeo.setDrawRange(0, 0);
-    world.add(tube);
-    var arrow = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.56, 24), goldMat);
-    var endPt = curve.getPointAt(1), endTan = curve.getTangentAt(1);
-    arrow.position.copy(endPt).addScaledVector(endTan, 0.24);
-    arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), endTan);
-    arrow.scale.setScalar(0.001);
-    world.add(arrow);
-    var pulse = new THREE.Mesh(new THREE.SphereGeometry(0.11, 18, 14),
-      new THREE.MeshStandardMaterial({color: 0xe8dcbc, emissive: 0x9a7f4a,
-        emissiveIntensity: 1.1, roughness: 0.3}));
-    pulse.scale.setScalar(0.001);
-    world.add(pulse);
-
-    /* Drifting data motes — soft sprites, count capped on phones */
-    var spriteC = document.createElement('canvas');
-    spriteC.width = spriteC.height = 64;
-    var sx = spriteC.getContext('2d');
-    var grad = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.4, 'rgba(255,255,255,.55)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    sx.fillStyle = grad;
-    sx.fillRect(0, 0, 64, 64);
-    var pCount = isSmall ? 80 : 240;
-    var pPos = new Float32Array(pCount * 3), pSpeed = new Float32Array(pCount);
-    for(var pi = 0; pi < pCount; pi++){
-      pPos[pi * 3] = -9 + Math.random() * 18;
-      pPos[pi * 3 + 1] = FLOOR + Math.random() * 8;
-      pPos[pi * 3 + 2] = -6 + Math.random() * 8;
-      pSpeed[pi] = 0.12 + Math.random() * 0.3;
-    }
-    var pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    var points = new THREE.Points(pGeo, new THREE.PointsMaterial({
-      size: 0.1, map: new THREE.CanvasTexture(spriteC), color: 0xa8d8d0,
-      transparent: true, opacity: 0.5, depthWrite: false, sizeAttenuation: true
-    }));
-    world.add(points);
-
-    /* Pointer parallax targets (mouse only) */
-    var pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
-    if(!isSmall){
-      hero.addEventListener('pointermove', function(e){
-        if(e.pointerType && e.pointerType !== 'mouse') return;
-        var r = hero.getBoundingClientRect();
-        targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      });
-      hero.addEventListener('pointerleave', function(){ targetX = 0; targetY = 0; });
-    }
-
-    function resize(){
-      var w = hero.clientWidth, h = hero.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      if(w > 980){ world.position.x = 1.0; baseY = -0.95; world.scale.setScalar(1.02); camZ = 12; }
-      else if(w > 640){ world.position.x = 0.7; baseY = -0.7; world.scale.setScalar(0.85); camZ = 12.5; }
-      else { world.position.x = 0.2; baseY = -0.55; world.scale.setScalar(0.66); camZ = 12.5; }
-      if(camera.aspect < 0.85) camZ += (0.85 - camera.aspect) * 3.5;
-      if(reduced) renderFrame(10, 0);
-    }
-    window.addEventListener('resize', resize);
-
-    var visible = true;
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(hero);
-    }
-
-    function clamp01(x){ return Math.max(0, Math.min(1, x)); }
-    function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
-    function easeInOut(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function easeOutBack(x){ var c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
-    function smooth(a, b, x){ var p = clamp01((x - a) / (b - a)); return p * p * (3 - 2 * p); }
-    function lerp(a, b, t){ return a + (b - a) * t; }
-
-    function renderFrame(t, dt){
-      var scrollF = Math.min(window.scrollY / Math.max(hero.clientHeight, 1), 1);
-
-      /* Bars rise in sequence, gold caps settle on top */
-      bars.forEach(function(bar){
-        var p = reduced ? 1 : easeOutCubic(clamp01((t - bar.userData.delay) / 1.15));
-        bar.scale.y = Math.max(0.001, bar.userData.h * p);
-      });
-      caps.forEach(function(cap, i){
-        var bar = bars[bars.length - caps.length + i];
-        cap.position.y = FLOOR + bar.scale.y + 0.15;
-        var cp = reduced ? 1 : easeOutCubic(clamp01((t - cap.userData.delay) / 0.5));
-        cap.scale.setScalar(Math.max(0.001, cp));
-      });
-
-      /* Panels fly in from depth, then hold with a slow bob */
-      panels.forEach(function(m, i){
-        var p = reduced ? 1 : easeOutCubic(clamp01((t - m.userData.delay) / 1.15));
-        var bob = reduced ? 0 : Math.sin(t * 0.65 + i * 2.1) * 0.07 * p;
-        m.position.set(
-          m.userData.pos.x,
-          m.userData.pos.y - (1 - p) * 0.7 + bob,
-          m.userData.pos.z - (1 - p) * 3.6
-        );
-        m.rotation.y = m.userData.rotY + (reduced ? 0 : Math.sin(t * 0.3 + i * 1.7) * 0.035 * p);
-        m.userData.mats.forEach(function(mt){ mt.opacity = p * 0.97; });
-      });
-
-      /* Gold path draws itself; a pulse keeps travelling it */
-      var lp = reduced ? 1 : easeInOut(clamp01((t - 1.0) / 1.25));
-      tubeGeo.setDrawRange(0, Math.floor(tubeTotal * lp / 3) * 3);
-      arrow.scale.setScalar(Math.max(0.001, reduced ? 1 : easeOutCubic(clamp01((t - 2.1) / 0.45))));
-      if(reduced || t < 2.5){
-        pulse.scale.setScalar(0.001);
-      } else {
-        var u = ((t - 2.5) % 4.6) / 4.6;
-        pulse.position.copy(curve.getPointAt(u));
-        pulse.scale.setScalar(Math.max(0.001, Math.sin(u * Math.PI)));
-      }
-
-      /* Motes drift upward and wrap */
-      if(!reduced && dt > 0){
-        var arr = pGeo.attributes.position.array;
-        for(var i = 0; i < pCount; i++){
-          arr[i * 3 + 1] += pSpeed[i] * dt;
-          if(arr[i * 3 + 1] > 5.8) arr[i * 3 + 1] = FLOOR;
-        }
-        pGeo.attributes.position.needsUpdate = true;
-      }
-
-      /* Camera: dolly-in entrance, pointer parallax, scroll push-in */
-      pointerX += (targetX - pointerX) * 0.04;
-      pointerY += (targetY - pointerY) * 0.04;
-      var dolly = reduced ? 1 : easeOutCubic(clamp01(t / 2.3));
-      world.rotation.y = (reduced ? 0.05 : Math.sin(t * 0.13) * 0.05) + pointerX * 0.14;
-      world.rotation.x = pointerY * 0.05;
-      world.position.y = baseY - scrollF * 1.05;
-      canvas.style.opacity = String(1 - scrollF * 0.45);
-      camera.position.set(
-        pointerX * 0.9,
-        lerp(0.05, 1.5, dolly) - pointerY * 0.42 + scrollF * 0.5,
-        lerp(camZ + 5.5, camZ, dolly) - scrollF * 1.7
-      );
-      camera.lookAt(0.5, 0.35, 0);
-      renderer.render(scene, camera);
-    }
-
-    resize();
-    if(reduced){
-      renderFrame(10, 0);
-    } else {
-      var t0 = performance.now(), last = t0;
-      (function loop(now){
-        requestAnimationFrame(loop);
-        if(!visible || document.hidden){ last = now; return; }
-        var dt = Math.min((now - last) / 1000, 0.05);
-        last = now;
-        renderFrame((now - t0) / 1000, dt);
-      })(t0);
-    }
-  }catch(err){
-    canvas.style.display = 'none';
-  }
-}
-
 /* ===== Scroll guide companion =====
    The girl guide is its own small fixed WebGL layer, choreographed
    against scroll position. Stops are anchored to real sections; as
@@ -2713,7 +2381,7 @@ function initGuideCompanion(){
       var kk = 1 - Math.exp(-dt * 6);
       lean += (leanT - lean) * kk;
       facing += (facingT - facing) * kk;
-      /* Entrance pop, timed with the hero bars */
+      /* Entrance pop in the hero */
       var enterP = clamp01((t - 0.95) / 1.0);
       var enterS = 0.55 + 0.45 * easeOutBack(enterP);
       var scale = enterS * (1 + Math.sin(tgt.travel * Math.PI) * 0.035) *
@@ -2742,8 +2410,8 @@ function initGuideCompanion(){
   }
 }
 
-if(document.readyState !== 'loading'){ setTimeout(function(){ initHero3D(); initGuideCompanion(); }, 60); }
-else { document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ initHero3D(); initGuideCompanion(); }, 60); }); }
+if(document.readyState !== 'loading'){ setTimeout(function(){ initGuideCompanion(); }, 60); }
+else { document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ initGuideCompanion(); }, 60); }); }
 </script>
 </body>
 </html>
