@@ -434,21 +434,45 @@ body.lb-lock{overflow:hidden}
 .contact{background:var(--dark);color:var(--dark-ink);border-radius:20px;
   padding:clamp(28px,4.5vw,44px);margin:36px 0 0}
 @media(max-width:640px){.contact{margin-top:30px;border-radius:16px}}
-/* Text on one side, contact details on the other side of it */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);
+/* Text on one side, contact details on the other side of it.
+   Details are full-width rows: muted label left, value right with
+   an arrow, thin divider lines between rows. */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
   gap:clamp(32px,5vw,64px);align-items:center;text-align:left}
 .contact-grid>*{min-width:0}
 .contact h2{font-size:clamp(34px,4.8vw,52px)}
 .contact h2 em{font-style:italic;color:var(--sand)}
 .contact .c-lede{color:var(--dark-muted);margin:12px 0 0;font-size:16.5px;max-width:42em;line-height:1.7}
 .contact .hero-ctas{margin-top:24px;justify-content:flex-start}
-.contact .contact-links{margin:0;flex-direction:column;align-items:flex-start;
-  justify-content:center;gap:4px;font-size:15.5px}
-.contact .contact-links li{white-space:normal;overflow-wrap:anywhere}
-.contact .contact-links li:not(:last-child)::after{content:none}
+.contact-rows{list-style:none;margin:0;width:100%;
+  border:1px solid var(--dark-line);border-radius:16px;
+  padding:6px 20px;background:rgba(248,247,244,.03)}
+.contact-row{display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:18px 2px;min-height:58px;border-top:1px solid var(--dark-line);
+  color:var(--dark-ink);text-decoration:none}
+.contact-rows li:first-child .contact-row{border-top:none}
+.cr-label{flex:none;color:var(--dark-muted);font-size:15px;line-height:1.4}
+.cr-value{display:inline-flex;align-items:center;gap:7px;min-width:0;
+  text-align:right;font-size:15.5px;font-weight:600;line-height:1.4;
+  overflow-wrap:anywhere;transition:color .25s}
+.cr-value svg{flex:none;color:var(--sand);opacity:.85;transition:transform .25s var(--ease)}
+.contact-row:hover .cr-value{color:var(--sand)}
+.contact-row:hover .cr-value svg{transform:translate(2px,-2px)}
+.contact-row:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
 @media(max-width:760px){
-  .contact-grid{grid-template-columns:minmax(0,1fr);gap:22px}
-  .contact .contact-links{gap:2px}
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .contact-rows{padding:4px 16px;border-radius:14px}
+  .contact-row{padding:15px 2px;min-height:54px}
+}
+@media(max-width:420px){
+  .contact{padding:26px 20px}
+  .contact-rows{padding:4px 14px}
+  .contact-row{gap:14px}
+  .cr-label{font-size:14px}
+  .cr-value{font-size:13.5px;letter-spacing:-.01em;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cr-value,.cr-value svg{transition:none}
 }
 /* Footer: one centred line of contact links with dot separators,
    copyright below — dark slate band like the hero and contact card.
@@ -1047,11 +1071,22 @@ body.contact-lock{overflow:hidden}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
         </div>
       </div>
-      <ul class="footer-links contact-links">
-        <li><a href="mailto:janki.modasiyaa@gmail.com">janki.modasiyaa@gmail.com</a></li>
-        <li><a href="tel:+919265728850">+91 9265728850</a></li>
-        <li><a href="https://www.linkedin.com/in/janki-modasiya-55749a208/" target="_blank" rel="noopener">LinkedIn
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <ul class="contact-rows">
+        <li><a class="contact-row" href="mailto:janki.modasiyaa@gmail.com">
+          <span class="cr-label">Email</span>
+          <span class="cr-value">janki.modasiyaa@gmail.com
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a></li>
+        <li><a class="contact-row" href="tel:+919265728850">
+          <span class="cr-label">Phone</span>
+          <span class="cr-value">+91 9265728850
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a></li>
+        <li><a class="contact-row" href="https://www.linkedin.com/in/janki-modasiya-55749a208/" target="_blank" rel="noopener">
+          <span class="cr-label">LinkedIn</span>
+          <span class="cr-value">LinkedIn
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a></li>
       </ul>
     </div>
   </div>
