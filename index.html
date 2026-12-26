@@ -327,15 +327,21 @@ section{padding:84px 0 12px}
   .shots-page:not([hidden]) .grow-fill{animation:growBar 1.1s var(--ease) both;animation-delay:var(--gd,.15s)}
   @keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(var(--w,1))}}
 }
-.case-body{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;align-items:stretch}
-.case-body>div:first-child{display:flex;flex-direction:column}
-.case-body .outcome{margin-top:auto;padding-top:30px}
-@media(max-width:880px){.case-body{grid-template-columns:1fr;gap:36px}}
+.case-body{margin-top:40px}
+.case-body>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:12px 64px}
+.case-body>div:first-child h4{grid-column:1/-1;margin-bottom:2px}
+.case-body>div:first-child p + p{margin-top:0}
+.case-body>div:last-child{display:flex;flex-wrap:wrap;gap:0 36px;margin-top:44px}
+.case-body>div:last-child h4{flex:1 1 100%}
+.case-body .phase{flex:1 1 210px}
+.case-body .phase:first-of-type{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:880px){.case-body>div:first-child{grid-template-columns:1fr;gap:12px}
+  .case-body>div:first-child p + p{margin-top:0}}
+@media(max-width:560px){.case-body .phase{flex-basis:100%}}
 .case-body h4{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
   color:var(--faint);margin:0 0 14px}
 .case-body p{color:var(--muted);font-size:15.5px;line-height:1.7}
 .case-body p + p{margin-top:12px}
-.case-body .outcome h4{margin-bottom:14px}
 .phase{padding:18px 0;border-top:1px solid var(--line)}
 .phase:first-of-type{border-top:none;padding-top:0}
 .phase h5{margin:0 0 6px;font-size:15.5px;font-weight:700;font-family:var(--sans)}
@@ -1148,10 +1154,6 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
             <h4>The Problem</h4>
             <p>In the highly competitive US furniture market, established retailers dominated page one while this brand&rsquo;s product and category keywords sat on Google&rsquo;s third and fourth pages — nearly invisible to shoppers.</p>
             <p>Product and category pages were poorly optimised, with duplicate, low-quality content and unclear categorisation. Key details — specifications, shipping information, support options — were missing, hurting trust. Visibility depended heavily on paid ads, with no sustainable organic engine.</p>
-            <div class="outcome">
-              <h4>The Outcome</h4>
-              <p>Over a focused 12-month campaign combining CRO improvements, technical optimisation, high-quality content and niche-relevant link building, the brand climbed into top positions, multiplied organic clicks more than fourfold (2,800 → 11,756), and built a far better shopping experience.</p>
-            </div>
           </div>
           <div>
             <h4>The Solution</h4>
@@ -1251,10 +1253,6 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
             <h4>The Problem</h4>
             <p>Despite high-quality dental services, the clinic was hard to find: limited Google Maps visibility, an incomplete Google Business Profile with few images, posts or reviews, and inconsistent NAP (name, address, phone) information across directories.</p>
             <p>The website had little location-specific content, weak on-page optimization and a thin backlink profile, so key service pages underperformed against established local competitors.</p>
-            <div class="outcome">
-              <h4>The Outcome</h4>
-              <p>An integrated Local SEO strategy — profile optimization, service and location landing pages, review management, citations, content and local links — made the clinic easy to discover, credible to choose, and simple to book.</p>
-            </div>
           </div>
           <div>
             <h4>The Solution</h4>
@@ -1363,10 +1361,6 @@ body.contact-lock #guideCompanion{opacity:0!important;visibility:hidden}
             <h4>The Problem</h4>
             <p>In Detroit&rsquo;s competitive legal market, the firm struggled to rank for service keywords across Livonia and Farmington Hills. Most enquiries came from paid ads, and its two Google Business Profiles generated fewer calls than expected.</p>
             <p>Despite an established site with blogs and practice-area pages, engagement and session duration stayed low — the firm needed a focused strategy to win relevant local traffic and qualified leads.</p>
-            <div class="outcome">
-              <h4>The Outcome</h4>
-              <p>A comprehensive strategy — technical SEO, local optimization, practice-area landing pages, content, reputation management and structured data — strengthened rankings, local traffic and credibility, within legal industry guidelines.</p>
-            </div>
           </div>
           <div>
             <h4>The Solution</h4>
